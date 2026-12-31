@@ -1,0 +1,152 @@
+
+/* 1. CSS VARIABLES */
+:root {
+    --bg: #f4f4f9;
+    --text: #222;
+    --card: white;
+    --primary: #7657e8;
+}
+
+/* DARK MODE */
+body.dark {
+    --bg: #151525;
+    --text: white;
+    --card: #25253a;
+    --primary: #a18aff;
+}
+
+/* 2. BASIC STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    transition: 0.3s;
+}
+
+/* 3. NAVIGATION USING FLEXBOX */
+header {
+    background: var(--card);
+    position: sticky;
+    top: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.navbar h2 {
+    color: var(--primary);
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text);
+}
+
+/* 4. HERO SECTION */
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    background: linear-gradient(
+        135deg, #7657e8, #b39aff
+    );
+    color: white;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    margin-bottom: 15px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: white;
+    color: #7657e8;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* 5. SECTIONS */
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    color: var(--primary);
+    margin-bottom: 25px;
+}
+
+/* 6. CSS GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px #00000015;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* 7. FOOTER */
+footer {
+    background: var(--card);
+    text-align: center;
+    padding: 25px;
+}
+
+/* 8. MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
